@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    container_name: fuelphp_web
+    image: fuelphp_image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /var/www/html
+    ports:
+      - "8080:80"
+    # volumes:
+    #   - ./public:/var/www/html/public
+    #   - ./app:/var/www/html/app
+    #   # - ./fuelphp:/var/www/html/fuelphp
+    #   - ./composer.json:/var/www/html/composer.json
+    #   - ./composer.lock:/var/www/html/composer.lock
+    #   - ./apache.conf:/etc/apache2/sites-available/000-default.conf
+    # entrypoint: /bin/bash
+    # command: bash -c "composer install --no-interaction --prefer-dist --optimize-autoloader && php /usr/local/bin/oil r install || echo 'Oil install failed' && apache2-foreground"
+
